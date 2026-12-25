@@ -40,7 +40,7 @@ One brief: a US$99 check that tells clinic owners in Singapore whether AI names 
 | Middle four layers retrained | The clinic owner is a hunter of time. AI is the new catcher. | `middle4_varied_lessons`, training 1, item 9 |
 | Claude Sonnet 5.5, one added sentence | The clinic owner dares to diagnose patients, but has never given the clinic itself a check-up. | `ask_turn`, batch 3, item 2 |
 
-A turn is not variety, though. Asked thirty times for a turn on another brief, a storefront inside ChatGPT, GLM-5.4 came back about twenty times with the same one: *your shop in ChatGPT is already open, only you are not the one running it.*
+A turn is not variety, though. Asked thirty times for a turn on another brief, a storefront inside ChatGPT, GLM-5.4 came back about twenty times, by our own count, with the same one: *your shop in ChatGPT is already open, only you are not the one running it.*
 
 ## Results
 
@@ -136,7 +136,7 @@ Every prompt, word for word, with translations: [`method/prompts.md`](method/pro
 
 - **Every score comes from an AI judge.** No professional creative has rated these texts yet.
 - The two judges agree on most directions and often differ in size. Where they disagree we claim nothing: the middle four with turn lessons on GLM-4-9B is 45–45 for one judge and 73–10 for the other.
-- Each judge has a relative among the writers. Claude Sonnet 5.5 judges its own texts, and GLM-5.4 comes from the maker of GLM-4-9B. That is why both are shown.
+- Each judge also scored its own writing, and GLM-5.4 comes from the maker of GLM-4-9B. Every comparison sets a model against itself, so a taste for one's own style falls on both sides. We still show both judges.
 - Four briefs, one company, one language. Two small open models, one recipe, 100 steps.
 - The ranges redraw whole cells of brief × training. They cover luck in the draw. They do not cover other briefs or other companies.
 - The learning result and the ideas result are about these lessons and this recipe. They do not say which layers "hold" creativity.
@@ -187,4 +187,4 @@ Rate the texts yourself, or run them past creatives you trust. We would like to 
 6. **主评委眼里最有创意的是接力：**改过中间四层的模型出点子，原版来写成方案，91 比 9、71 比 26；好用程度还是输。
 7. **真转折很少见。**第一轮 833 条能用的点子，不开口要就一条都没有。在完整 brief 上加了那一句，Claude Sonnet 5.5 从 80 份里 1 份升到 120 份里 10 份，两个小模型还在百里挑一。
 
-打分的都是 AI 评委，还没有请专业创意人看过。题目、教材、13,840 份原文、36,560 次盲评和复算脚本都在这个仓库里。
+打分的都是 AI 评委，还没有请专业创意人看过。两位评委也都评了自己写的方案；每场比的是同一个模型的两版，偏爱自己文风的话两边一样占便宜。题目、教材、13,840 份原文、36,560 次盲评和复算脚本都在这个仓库里。

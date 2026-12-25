@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Recomputes every number on canlah.ai/lab/llm-ad-creativity/ from the files in ../data. Standard library only.
+"""Recomputes the numbers on canlah.ai/lab/llm-ad-creativity/ from the files in ../data. Standard library only.
 
     python3 scripts/recompute.py            tables
     python3 scripts/recompute.py --json     the same numbers as JSON
@@ -13,6 +13,7 @@ import gzip
 import io
 import json
 import random
+import re
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -122,8 +123,17 @@ def first_study():
     return out
 
 
+def openings():
+    """The untouched Qwen3-8B on the clinic brief, twenty proposals: how many first lines begin with the owner thinking something,
+    and how many of those go on to patients asking AI after the first comma. A plain text match, no judge."""
+    lines = [r["text"].split("：", 1)[1].strip().split("\n")[0] for r in map(json.loads, gzip.open(DATA / "texts.jsonl.gz", "rt", encoding="utf-8"))
+             if (r["writer"], r["method"], r["brief"], r["format"], str(r["finished"])) == ("qwen3-8b", "original", "clinic_audit", "proposal", "0")]
+    same = [x for x in lines if re.match("诊所老板(以为|觉得|认为)", x)]
+    return {"proposals": len(lines), "owner_thinks": len(same), "then_patients_ask_ai": sum(bool(re.search("病人.*AI", x.split("，", 1)[1])) for x in same)}
+
+
 METHODS = ["ask_turn", "ask_facts", "ask_turn_and_facts", "ask_turn__facts_pasted", "relay_original_idea", "relay_middle4_turn_lessons", *(f"{l}_{s}_lessons" for l in LAYERS for s in ("varied", "ordinary", "rare", "turn"))]
-RESULT = {"distinct_ideas_in_ten": distinct(), "learned_percent": learned(), "turns_found_by_judge": turns(), "first_study": first_study(),
+RESULT = {"distinct_ideas_in_ten": distinct(), "learned_percent": learned(), "turns_found_by_judge": turns(), "first_study": first_study(), "openings": openings(),
           "preference": {f"{w}|{j}|{m}|{q}": t for w in SMALL + LARGE for j in (MAIN, SECOND) for m in METHODS for q in ("more_creative", "ready_to_use") if (t := tally(w, j, m, q))}}
 
 if __name__ == "__main__":
@@ -153,3 +163,10 @@ if __name__ == "__main__":
         print(f"   gemini-2.5-flash|{k:<27}usable {v['usable']}, with a turn {v['with_a_turn']}")
     for k, v in sorted(f["same_idea"].items()):
         print(f"   {k:<44}usable {f['usable'][k][0]:>2} of {f['usable'][k][1]}   pairs that are the same idea {v[0]:>3}% of {v[1]}")
+    print("\n5. Full briefs, texts with a real turn (grade 2), all formats and trainings (Claude Sonnet 5.5 | GLM-5.4 grading)")
+    for w in SMALL + LARGE:
+        for m in ("original", "ask_turn", "ask_turn_and_facts", *(("middle4_turn_lessons",) if w in SMALL else ())):
+            t = [RESULT["turns_found_by_judge"].get(f"{w}|{j}|{m}") for j in (MAIN, SECOND)]
+            print(f"   {w:<18}{m:<28}" + " | ".join(f"{x[0]} of {x[1]}" if x else "-" for x in t))
+    o = RESULT["openings"]
+    print(f"\n6. Qwen3-8B untouched, clinic brief: {o['owner_thinks']} of {o['proposals']} proposals open with what the clinic owner thinks, {o['then_patients_ask_ai']} go straight on to patients asking AI")
