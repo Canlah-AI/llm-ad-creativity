@@ -33,7 +33,7 @@ The originals are Chinese, placed right before the task:
 
 ## What it looks like
 
-[![Animation, 23 seconds, no sound; click it for the film with sound. We retrained two AI models, 20 versions, and all 20 lost to the original on one question: is it ready for the client? Then one line was added to the brief: "It must first have a turn the audience does not expect and understands at once." Without the line, Claude Sonnet 5.5 opens with "Clinic owners treat word of mouth as their moat. But new patients no longer ask a friend first. They ask AI." With it: "The clinic owner dares to diagnose patients, but has never given the clinic itself a check-up." With the line against without it, on creativity: 116-0 in 120 blind pairs; a second judge: 97-0.](figures/one-sentence.gif)](figures/one-sentence.mp4)
+[![Animation, 23 seconds, no sound; click it for the film with sound. We retrained two AI models, 20 versions, and all 20 lost to the original on one question: is it ready for the client? Then one line was added to the brief: "It must first have a turn the audience does not expect and understands at once." Without the line, Claude Sonnet 5.5 opens with "Clinic owners treat word of mouth as their moat. But new patients no longer ask a friend first. They ask AI." With it: "The clinic owner dares to diagnose patients, but has never given the clinic itself a check-up." With the line against without it, on creativity: 116-0 in 120 blind pairs; a second judge: 97-0.](figures/one-sentence.gif)](https://cdn.jsdelivr.net/gh/Canlah-AI/llm-ad-creativity@main/figures/one-sentence.mp4)
 
 One brief: a US$99 check that tells clinic owners in Singapore whether AI names them when patients ask. These are opening lines of whole proposals; the translations are ours.
 
