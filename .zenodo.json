@@ -1,0 +1,37 @@
+{
+  "upload_type": "dataset",
+  "title": "We retrained an AI's layers to make it creative. One added sentence worked better.",
+  "version": "1.0.0",
+  "publication_date": "2026-12-25",
+  "creators": [
+    {
+      "name": "Pang, Haoyang",
+      "affiliation": "Canlah AI",
+      "orcid": "0009-0009-7039-0394"
+    },
+    {
+      "name": "Canlah Lab",
+      "affiliation": "Canlah AI"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "language": "eng",
+  "description": "Two small open language models (Qwen3-8B, GLM-4-9B) were retrained with LoRA in their last four layers, in four middle layers, or in all layers, and compared blind with the untouched model on four full marketing briefs. Retraining the last layers mostly changed the wording; the same number of weights in the middle raised the number of different ideas in ten tries from 3.2 to 5.8 and from 3.3 to 6.1. All 20 retrained versions were judged harder to use. One added sentence asking for a turn the audience does not expect was about as creative, also on Claude Sonnet 5.5 and GLM-5.4. The release holds 36,560 blind verdicts by two AI judges, 13,840 generated texts, 1,320 lessons, all prompts, and a script that recomputes the results.",
+  "keywords": [
+    "large language models",
+    "creativity",
+    "idea diversity",
+    "LoRA",
+    "layer-wise fine-tuning",
+    "advertising",
+    "LLM-as-a-judge"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://canlah.ai/lab/llm-ad-creativity/",
+      "relation": "isDocumentedBy",
+      "resource_type": "other"
+    }
+  ]
+}
