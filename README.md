@@ -3,7 +3,7 @@
 **Canlah Lab · Singapore · v1.0, 25 December 2026 · CC BY 4.0**
 Web version: [canlah.ai/lab/llm-ad-creativity](https://canlah.ai/lab/llm-ad-creativity/) · [中文摘要](#中文摘要)
 
-We gave a language model a marketing brief for clinic owners and asked for a campaign twenty times. Nineteen of the twenty answers began with the same words: *"The clinic owner thinks…"*. Twelve went straight on to *"but patients are already asking AI."*
+We gave a language model a marketing brief for clinic owners and asked for a campaign twenty times. Nineteen of the twenty began the same way: *the clinic owner thinks…* Twelve went straight on to *but patients are already asking AI.*
 
 Our first guess was that the model's last layers do this, because that is where the next word is chosen. So we retrained them. Then we retrained the middle, then everything, and compared each version blind with the untouched model on full marketing briefs.
 
@@ -177,7 +177,7 @@ Rate the texts yourself, or run them past creatives you trust. We would like to 
 
 ## 中文摘要
 
-同一份营销 brief，让 AI 写二十遍方案，十九遍开头一样：「诊所老板以为……」。我们猜毛病出在最后几层，因为下一个字就在那里选出来，于是动手重训：先改最后四层，再改中间四层，再改全部，每一版都拿去跟原版盲比。
+同一份营销 brief，让 AI 写二十遍方案，十九遍从同一处起头：「诊所老板以为（觉得、认为）……」，其中十二遍接着就是「病人早就在问 AI 了」。我们猜毛病出在最后几层，因为下一个字就在那里选出来，于是动手重训：先改最后四层，再改中间四层，再改全部，每一版都拿去跟原版盲比。
 
 1. **改最后几层，变的多半是说法；改中间几层，变的才是点子。**写十次能出几个不同的点子：Qwen3-8B 原版 3.2 个，改最后四层 4.2 个，改中间四层 5.8 个，改全部 36 层也是 5.8 个。换成 GLM-4-9B，是 3.3、4.1、6.1、5.7。
 2. **同样的教材，中间四层学进去的更多。**7 组对比，组组如此。
