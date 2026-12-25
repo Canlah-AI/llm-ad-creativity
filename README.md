@@ -126,7 +126,7 @@ Net win on 100 pairs with 95% range, main judge: one sentence on Qwen3-8B, creat
 
 **The turn test.** Take the facts and the selling points out. 0 = nothing is left. 1 = a picture is left. 2 = a turn is left.
 
-**First study.** Before the briefs we ran 20 settings on two everyday products, a sparkling water and a bookkeeping app, 60 ideas each: temperature up to 3.0, tail sampling, forced random objects, asking for a turn, and retraining the last layer, the last 4, the last 8, one middle layer and all 36. "Usable" there means 4 or 5 out of 5. Eighteen of the settings never asked for a turn.
+**First study.** Before the briefs we ran 20 settings on two everyday products, a sparkling water and a bookkeeping app, 60 ideas each: temperature up to 3.0, tail sampling, forced random objects, asking for a turn, and retraining the last layer, the last 4, the last 8, one middle layer and all 36. "Usable" there means 4 or 5 out of 5. Eighteen of the settings never asked for a turn. If you read our two-page summary of 30 November 2026: it counted 729 usable ideas in 16 settings that never asked for a turn. Two more, retraining the last 4 and the last 8 layers, came after it, which makes 833 in 18. That summary also reports a small run with Claude Opus 5.5 on one brief about our own company, with a turn in 8 of 120 ideas unasked and 22 of 29 asked. That run is not part of this release.
 
 **Predictions.** We wrote down five before running the second model. Four held. The fifth, that having the model write its idea first makes the untouched model more creative, held on Qwen3-8B and reversed on GLM-4-9B.
 
