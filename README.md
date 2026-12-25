@@ -17,6 +17,8 @@ Our first guess was that the model's last layers do this, because that is where 
 6. **To the main judge, the most creative setup was a relay.** The model with four retrained middle layers gives the idea, the untouched model writes it up: 91–9 and 71–26. It lost on usability, 18–86 and 15–85.
 7. **A real turn is rare.** In our first study we got 833 usable ideas without asking for a turn, and none had one. Asked, 6 of 93 did. On the full briefs, the added sentence took Claude Sonnet 5.5 from 1 text in 80 to 10 in 120, while the two small models stayed at about 1 in 100. They became more creative to the judges without reaching a real turn.
 
+![Bar chart. Different ideas in ten tries at the same brief. Qwen3-8B: untouched 3.2, last four layers 4.2, middle four layers 5.8, all layers 5.8. GLM-4-9B: 3.3, 4.1, 6.1, 5.7. Below it: more ideas, not better ones; one proposal at a time, the middle-layer version lost on creativity, 19–87 and 4–107.](figures/ideas-by-layer.png)
+
 ## The two sentences
 
 > The big idea must not simply restate the selling point. It must first have a turn the audience does not expect and understands at once; the selling point may only be where that turn lands.
@@ -154,6 +156,7 @@ Every prompt, word for word, with translations: [`method/prompts.md`](method/pro
 | `data/lessons.jsonl.gz` | The four sets of short lessons |
 | `data/first_study_ideas.csv`, `data/first_study_pairs.csv` | The first study: 1,200 ideas with grades, 2,310 same-idea verdicts |
 | `scripts/recompute.py` | Prints the numbers on this page from the files above |
+| `figures/ideas-by-layer.png` | The chart above, main judge |
 
 Every column and every method name is explained in [`data/README.md`](data/README.md).
 
