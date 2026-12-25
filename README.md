@@ -9,7 +9,7 @@ Our first guess was that the model's last layers do this, because that is where 
 
 ## What we found
 
-1. **The last layers mostly changed the wording. The middle changed the idea.** Retraining the last four layers took Qwen3-8B from 3.2 to 4.2 different ideas in ten tries. The same number of weights in four middle layers took it to 5.8, level with retraining all 36. A second model, GLM-4-9B, gave 3.3, 4.1, 6.1 and 5.7.
+1. **The last layers mostly changed the wording. The middle changed the idea.** Retraining the last four layers took Qwen3-8B from 3.2 to 4.2 different ideas in ten tries. The same number of weights in four middle layers took it to 5.8, level with retraining all 36. A second model, GLM-4-9B, gave 3.3, 4.1, 6.1 and 5.7. More ideas did not mean more creative ones: compared one proposal at a time, that middle-four version lost to the untouched model on creativity, 19–87 and 4–107, and both judges agree. Taught with lessons that contain a turn, the same four layers did much better, 80–23 and 45–45.
 2. **The middle learned more from the same lessons.** In 7 of 7 comparisons, the worst of three trainings in the middle beat the best of three in the last layers.
 3. **Every retrained version was harder to use.** All 20 lost to the untouched model on "could go to the client", with both judges.
 4. **One added sentence was about as creative as the best retraining, at a much smaller cost in usability.** It asks for a turn: something the audience does not expect and understands at once. Against the same model without it, it won 83–21 on Qwen3-8B, 70–31 on GLM-4-9B, 116–0 on Claude Sonnet 5.5 and 93–0 on GLM-5.4. To the main judge no retrained version was clearly more creative; the second judge puts a few above it. On usability it lost 34–62 on Qwen3-8B, where the least damaged retrained version lost 19–78.
@@ -179,7 +179,7 @@ Rate the texts yourself, or run them past creatives you trust. We would like to 
 
 同一份营销 brief，让 AI 写二十遍方案，十九遍从同一处起头：「诊所老板以为（觉得、认为）……」，其中十二遍接着就是「病人早就在问 AI 了」。我们猜毛病出在最后几层，因为下一个字就在那里选出来，于是动手重训：先改最后四层，再改中间四层，再改全部，每一版都拿去跟原版盲比。
 
-1. **改最后几层，变的多半是说法；改中间几层，变的才是点子。**写十次能出几个不同的点子：Qwen3-8B 原版 3.2 个，改最后四层 4.2 个，改中间四层 5.8 个，改全部 36 层也是 5.8 个。换成 GLM-4-9B，是 3.3、4.1、6.1、5.7。
+1. **改最后几层，变的多半是说法；改中间几层，变的才是点子。**写十次能出几个不同的点子：Qwen3-8B 原版 3.2 个，改最后四层 4.2 个，改中间四层 5.8 个，改全部 36 层也是 5.8 个。换成 GLM-4-9B，是 3.3、4.1、6.1、5.7。点子多了，不等于更有创意：改中间四层的这一版，拿单份方案跟原版比创意是输的，19 比 87 和 4 比 107，两位评委都这么判；同样这四层换成有转折的教材来练，就好得多，80 比 23 和 45 比 45。
 2. **同样的教材，中间四层学进去的更多。**7 组对比，组组如此。
 3. **重训过的 20 个版本，全都更难直接拿去见客户。**两位评委都这么判。
 4. **题目里多写一句「必须先有一个观众没想到、看到后又立刻明白的转折」，创意大致追平最好的重训版，好用程度掉得少得多。**对没加这句的自己：83 比 21、70 比 31；放到 Claude Sonnet 5.5 和 GLM-5.4 上，116 比 0、93 比 0。
